@@ -26,10 +26,10 @@ import {
   writeBatch,
   getCountFromServer,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.0.0";
-import { dataPilihan, visiMisi } from "./aturan.js?v=5.0.0";
-import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.0.0";
-import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.0.0";
+import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.0.1";
+import { dataPilihan, visiMisi } from "./aturan.js?v=5.0.1";
+import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.0.1";
+import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.0.1";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC-zHaBz23d-ICl-CFxXzXydJ7Sb7zWRpc",
@@ -2103,7 +2103,7 @@ window.bukaGame = function (nama) {
   if (!DAFTAR[nama]) return;
   // Catatan: jangan pakai fitur "noopener" di sini — window.open lalu selalu
   // mengembalikan null sehingga terbaca seolah pop-up diblokir.
-  const w = window.open(DAFTAR[nama] + "?v=5.0.0", "_blank");
+  const w = window.open(DAFTAR[nama] + "?v=5.0.1", "_blank");
   if (w) {
     try {
       w.opener = null;
@@ -2955,20 +2955,6 @@ async function refreshMasterSiswa() {
   invalidateMasterCache();
   await loadMasterSiswaFromCloud(null, true);
 }
-
-// ==========================================
-// JAM & TANGGAL HOME
-// ==========================================
-function perbaruiJamHome() {
-  const a = $("jamAngka"), t = $("jamTanggal");
-  if (!a || !t || document.hidden) return;
-  const d = new Date();
-  a.textContent = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
-  t.textContent = d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-}
-perbaruiJamHome();
-setInterval(perbaruiJamHome, 20000);
-document.addEventListener("visibilitychange", perbaruiJamHome);
 
 // ==========================================
 // TUGAS / PR
@@ -5704,7 +5690,7 @@ async function muatOnlineRekap(setelahnyaFilter) {
   }
 }
 
-// ---- Pustaka luar dimuat saat dibutuhkan (v5.0.0): tidak memblokir halaman awal siswa ----
+// ---- Pustaka luar dimuat saat dibutuhkan (v5.0.1): tidak memblokir halaman awal siswa ----
 const URL_CHARTJS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
 const URL_CROPPER_JS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js";
 const URL_CROPPER_CSS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css";

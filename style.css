@@ -3018,15 +3018,9 @@ body:not(.ambient-mode) #menuWrapper > * { transition-duration: .7s; }
 }
 
 /* ==========================================
-   HOME v4.11 — Opsi A "Kaca": kartu transparan di atas latar cuaca.
+   HOME v5.0 — Opsi A "Kaca": kartu transparan di atas latar cuaca.
    Hanya berlaku di #menuWrapper; halaman lain tidak berubah.
    ========================================== */
-#menuWrapper { padding-top: 18px; }
-.jam-beranda { text-align: center; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.4); margin-bottom: 4px; }
-.jam-angka { font-size: clamp(46px, 14vw, 64px); font-weight: 300; letter-spacing: 2px; line-height: 1; }
-.jam-tanggal { font-size: clamp(12px, 3.4vw, 14px); font-weight: 500; opacity: .85; margin-top: 4px; }
-.jam-angka:empty, .jam-tanggal:empty { display: none; }
-
 #menuWrapper .card {
   background: rgba(255,255,255,.14);
   border: 1px solid rgba(255,255,255,.28);
@@ -3066,11 +3060,30 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.55); -webkit-ba
 #menuWrapper .maintenance-home-info { color: rgba(255,255,255,.65); }
 
 @media (min-width: 768px) {
-  .jam-angka { font-size: 64px; }
-  .jam-tanggal { font-size: 14px; }
   #menuWrapper .quest-card-btn { padding: 14px 16px; gap: 12px; border-radius: 20px; }
   #menuWrapper .card-title-small { font-size: 14px; }
   #menuWrapper .card-desc-small { font-size: 11px; }
   .judul-papan-tugas { font-size: 13px; }
   .kartu-papan-tugas { padding: 14px 18px; }
+}
+
+/* Menu utama TETAP di tengah layar & tidak bisa digeser (v5.0.1) */
+#menuWrapper:not(.hidden) {
+  position: fixed; inset: 0; width: auto; max-width: none; box-sizing: border-box;
+  padding: 16px 15px; justify-content: center; align-items: center; overflow: hidden; gap: 12px;
+}
+#menuWrapper:not(.hidden) > :not(.cuaca-hari-ini) { width: 100%; max-width: 480px; box-sizing: border-box; flex-shrink: 0; }
+#menuWrapper .main-task-list-box { max-height: clamp(56px, 18vh, 180px); }
+@media (max-height: 760px) {
+  #menuWrapper:not(.hidden) { gap: 8px; padding: 12px 15px; }
+  #menuWrapper .logo { width: 56px; height: 56px; margin-bottom: 4px; }
+  #mainMenuCard { padding: 14px 16px; }
+  #mainMenuCard button { height: 44px; margin-top: 8px; }
+  #menuWrapper .subtitle-menu { margin-bottom: 8px; }
+  #menuWrapper .quest-card-btn { padding: 9px 11px; }
+  .kartu-papan-tugas { padding: 10px 12px; }
+}
+@media (max-height: 620px) {
+  #menuWrapper .logo { display: none; }
+  .judul-menu { font-size: 16px; }
 }
