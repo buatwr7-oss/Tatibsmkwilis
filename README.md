@@ -72,7 +72,7 @@
 * **Monitoring Chat Global:** Panel khusus bagi admin untuk memantau dan mengelola seluruh percakapan aktif siswa.
 * **Laporan Bug & Masukan:** pengguna dapat mengirim laporan, admin mengelolanya dari panel.
 * **Rekap & Pratinjau:** ringkasan data dengan pencarian, pengurutan, dan filter, serta tab Pratinjau untuk mencoba suasana, cuaca, bingkai tier, dan simulasi HP/Shield.
-* Reset PIN akun siswa kembali ke default (`123456`) jika mengalami kendala akses.
+* Reset PIN akun siswa kembali ke PIN awal jika mengalami kendala akses.
 
 ### 10. 🎓 Mode Alumni
 * Siswa yang sudah lulus tetap dapat masuk dan melihat halaman perpisahan berisi satu pesan penyemangat dari guru ("masih keluarga SMK Wiraguna Limbangan").
@@ -105,7 +105,7 @@ Pengaturan yang bersifat khusus sekolah dipisah dari kode utama:
 ---
 
 ## 🔐 Hak Akses & Keamanan
-* **Siswa:** Login menggunakan NISN & PIN (Default: `123456`, dapat diubah mandiri).
+* **Siswa:** Login menggunakan NISN & PIN (PIN awal dari sekolah, dapat diubah mandiri).
 * **Guru / Petugas:** Login menggunakan kredensial email resmi yang terdaftar di sistem Firebase Auth.
 * **Kepala Sekolah:** Login seperti guru (email Firebase Auth), hanya bisa melihat Monitoring Siswa & Monitoring Guru.
 * **Super Admin:** Akses kontrol penuh atas pemeliharaan dan pemutihan data kedisiplinan sekolah.
