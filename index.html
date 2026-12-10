@@ -9,8 +9,8 @@
     <title>Tatib SMK Wiraguna 🛡️</title>
 
     <!-- CSS UTAMA -->
-    <link rel="stylesheet" href="style.css?v=5.0.3" />
-    <link rel="stylesheet" href="ambient.css?v=5.0.3" />
+    <link rel="stylesheet" href="style.css?v=5.0.4" />
+    <link rel="stylesheet" href="ambient.css?v=5.0.4" />
 
     <!-- favicon -->
     <link rel="icon" type="image/x-icon" href="logo.ico" />
@@ -53,7 +53,7 @@
     <div class="ambient-atmosphere-glow glow-sore"></div>
     <div class="ambient-atmosphere-glow glow-malam"></div>
 
-    <!-- Cuaca (v5.0.3): peredam cahaya & hujan; dibuat tampil hanya saat data-cuaca = hujan/lebat -->
+    <!-- Cuaca (v5.0.4): peredam cahaya & hujan; dibuat tampil hanya saat data-cuaca = hujan/lebat -->
     <div class="ambient-weather-dim"></div>
     <div class="ambient-rain-layer" id="ambient-rain-container"></div>
 
@@ -3013,20 +3013,20 @@
       🛠️ MODE MAINTENANCE AKTIF — siswa & guru tidak bisa masuk
     </div>
 
-    <div class="app-version-badge">Tatib v5.0.3 • Beta</div>
+    <div class="app-version-badge">Tatib v5.0.4 • Beta</div>
 
     <!-- JAVASCRIPT UTAMA & FIREBASE MODULE -->
     <script>
       // Daftarkan service worker (syarat PWA agar bisa di-install)
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js?v=5.0.3").catch(function (e) {
+          navigator.serviceWorker.register("sw.js?v=5.0.4").catch(function (e) {
             console.warn("Service worker gagal didaftarkan:", e);
           });
         });
       }
     </script>
-    <script src="ambient.js?v=5.0.3"></script>
-    <script src="app.js?v=5.0.3" type="module"></script>
+    <script src="ambient.js?v=5.0.4"></script>
+    <script src="app.js?v=5.0.4" type="module"></script>
   </body>
 </html>

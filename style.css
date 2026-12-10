@@ -3087,3 +3087,28 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.55); -webkit-ba
   #menuWrapper .logo { display: none; }
   .judul-menu { font-size: 16px; }
 }
+
+/* ==========================================
+   v5.0.4 — Keterbacaan di langit terang (pagi/siang cerah):
+   kartu kaca diberi lapisan biru tua tipis + bayangan halus pada tulisan.
+   Hanya mengubah warna/bayangan di #menuWrapper; fungsi tidak berubah.
+   ========================================== */
+#menuWrapper .card {
+  background: linear-gradient(180deg, rgba(18,28,58,.42), rgba(18,28,58,.34));
+  border-color: rgba(255,255,255,.30);
+}
+html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
+#menuWrapper .judul-menu,
+#menuWrapper .subtitle-menu,
+#menuWrapper .card-title-small,
+#menuWrapper .card-desc-small,
+#menuWrapper .judul-papan-tugas,
+#menuWrapper .task-board-sub,
+#menuWrapper .tugas-kosong,
+#menuWrapper .tugas-item,
+#mainMenuCard .btn-menu-guru { text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+#menuWrapper .subtitle-menu, #menuWrapper .task-board-sub { color: #ffe08a; font-weight: 700; }
+#menuWrapper .card-desc-small, #menuWrapper .tugas-kosong { color: rgba(255,255,255,.9); }
+#mainMenuCard .btn-menu-siswa { text-shadow: none; }
+.credit-cuaca { color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.cuaca-hari-ini { text-shadow: 0 1px 3px rgba(0,0,0,.6); }
