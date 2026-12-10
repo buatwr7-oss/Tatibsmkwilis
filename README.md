@@ -3,7 +3,7 @@
 > Modern Student Discipline & Character Management System with a Gamification Twist.
 
 [![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)]()
-[![Version](https://img.shields.io/badge/Version-5.0.0%20Beta-informational?style=flat-square)]()
+[![Version](https://img.shields.io/badge/Version-5.0.3%20Beta-informational?style=flat-square)]()
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20PWA-blue?style=flat-square)]()
 [![Tech](https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20JavaScript-orange?style=flat-square)]()
 [![Backend](https://img.shields.io/badge/Backend-Firebase%20Firestore-yellow?style=flat-square&logo=firebase)]()
@@ -44,12 +44,12 @@
 
 ### 5. 🌤️ Latar Dinamis Mengikuti Waktu & Cuaca
 * Latar berganti otomatis mengikuti **waktu** (pagi, siang, sore, malam) lengkap dengan matahari, bulan, bintang, dan awan.
-* Mengikuti **cuaca nyata** lokasi sekolah lewat [Open-Meteo](https://open-meteo.com/): *cerah*, *mendung*, *hujan ringan*, dan *hujan lebat*, lengkap dengan tulisan cuaca terkini (misalnya "Sore ini hujan ringan").
+* Mengikuti **cuaca nyata** lokasi sekolah lewat [Open-Meteo](https://open-meteo.com/): *cerah*, *hujan ringan*, dan *hujan deras*. Tulisan cuaca di kanan atas hanya muncul saat hujan (misalnya "Sore ini hujan ringan").
 * **Mode Ambient:** setelah 5 menit tanpa aktivitas, menu memudar perlahan sehingga hanya pemandangan cuaca yang tampil. Ketuk layar untuk kembali.
 * **Mode Ringan** otomatis di HP lemah (animasi dikurangi, efek kaca tanpa blur), dan bisa diatur manual dari panel admin.
 
 ### 6. 🏠 Tampilan Home Kaca (Glassmorphism)
-* Jam dan tanggal, kartu transparan di atas latar cuaca, serta menu Portal Guru, Portal Siswa, Panduan, Top Global Rank, dan Papan Tugas.
+* Kartu transparan di atas latar cuaca, serta menu Portal Guru, Portal Siswa, Panduan, Top Global Rank, dan Papan Tugas.
 * Tampil rapi dan berada di tengah layar, baik di HP maupun desktop.
 * **Papan Tugas & Pengumuman:** PR aktif dari guru (berlaku ±1 minggu).
 

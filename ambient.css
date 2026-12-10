@@ -589,7 +589,7 @@ html.tab-tersembunyi #ambient-background * { animation-play-state: paused !impor
 
 
 /* ============================================================
-   CUACA (v4.4.0): data-cuaca = cerah | mendung | hujan
+   CUACA (v4.4.0): data-cuaca = cerah | hujan (ringan) | lebat (deras)
    Hanya transform/opacity (diproses GPU). Lapisan hujan tidak dirender
    (display:none) saat tidak hujan, jadi tidak membebani.
    ============================================================ */
@@ -598,23 +598,17 @@ html.tab-tersembunyi #ambient-background * { animation-play-state: paused !impor
   background: linear-gradient(180deg, rgba(71, 85, 105, 0.9) 0%, rgba(51, 65, 85, 0.75) 100%);
   transition: opacity 2s ease;
 }
-#ambient-background[data-cuaca="mendung"] .ambient-weather-dim { opacity: 0.42; }
 #ambient-background[data-cuaca="hujan"] .ambient-weather-dim { opacity: 0.62; }
 #ambient-background[data-cuaca="lebat"] .ambient-weather-dim { opacity: 0.78; background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%); }
-/* benda langit: mendung = redup tertutup awan; hujan/lebat = hampir tak terlihat */
-#ambient-background[data-cuaca="mendung"][data-mood="pagi"] .sun-pagi,
-#ambient-background[data-cuaca="mendung"][data-mood="siang"] .sun-siang-wrap,
-#ambient-background[data-cuaca="mendung"][data-mood="sore"] .sun-sore,
-#ambient-background[data-cuaca="mendung"][data-mood="malam"] .moon-malam { opacity: 0.32 !important; }
+/* benda langit: hujan/lebat = hampir tak terlihat */
 #ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"])[data-mood="pagi"] .sun-pagi,
 #ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"])[data-mood="siang"] .sun-siang-wrap,
 #ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"])[data-mood="sore"] .sun-sore,
 #ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"])[data-mood="malam"] .moon-malam { opacity: 0.1 !important; }
 /* awan tebal menutup bintang & burung; hujan juga menghentikan kunang-kunang/partikel */
-#ambient-background:is([data-cuaca="mendung"],[data-cuaca="hujan"],[data-cuaca="lebat"]) :is(.ambient-stars-layer,.ambient-birds-layer,#ambient-shooting-container,.sun-siang-rays),
+#ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"]) :is(.ambient-stars-layer,.ambient-birds-layer,#ambient-shooting-container,.sun-siang-rays),
 #ambient-background:is([data-cuaca="hujan"],[data-cuaca="lebat"]) :is(.ambient-fireflies-layer,.ambient-particles-layer) { display: none !important; } /* tidak dirender & animasinya berhenti sepenuhnya */
 /* awan menggelap saat hujan (satu filter statis pada wadah) */
-#ambient-background[data-cuaca="mendung"] .ambient-clouds-layer { filter: brightness(.85); }
 #ambient-background[data-cuaca="hujan"] .ambient-clouds-layer { filter: brightness(.65); }
 #ambient-background[data-cuaca="lebat"] .ambient-clouds-layer { filter: brightness(.45); }
 
