@@ -3248,7 +3248,7 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
   flex: 1; margin: 0; padding: 7px 4px; font-size: 11px; font-weight: 700; border-radius: 10px;
   background: #fff; box-shadow: none; border: 1.5px solid var(--c); color: var(--c);
 }
-.q-jump button:active { background: var(--c); color: #fff; }
+.q-jump button:active, .q-jump button.aktif { background: var(--c); color: #fff; }
 .q-section { margin: 0 0 12px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
 .q-section-head {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;

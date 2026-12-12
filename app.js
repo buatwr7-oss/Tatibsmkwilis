@@ -26,10 +26,10 @@ import {
   writeBatch,
   getCountFromServer,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.1.1";
-import { dataPilihan, visiMisi } from "./aturan.js?v=5.1.1";
-import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.1.1";
-import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.1.1";
+import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.1.2";
+import { dataPilihan, visiMisi } from "./aturan.js?v=5.1.2";
+import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.1.2";
+import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.1.2";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC-zHaBz23d-ICl-CFxXzXydJ7Sb7zWRpc",
@@ -2012,7 +2012,7 @@ let globalSeenTs = 0;
 
 function setSiswaAppMode(on) {
   $("siswaCard").classList.toggle("siswa-app-mode", !!on);
-  document.body.classList.toggle("app-penuh", !!on); // v5.1.1: layar penuh di HP
+  document.body.classList.toggle("app-penuh", !!on); // v5.1.2: layar penuh di HP
 }
 
 function scrollToBottom(id) {
@@ -2104,7 +2104,7 @@ window.bukaGame = function (nama) {
   if (!DAFTAR[nama]) return;
   // Catatan: jangan pakai fitur "noopener" di sini — window.open lalu selalu
   // mengembalikan null sehingga terbaca seolah pop-up diblokir.
-  const w = window.open(DAFTAR[nama] + "?v=5.1.1", "_blank");
+  const w = window.open(DAFTAR[nama] + "?v=5.1.2", "_blank");
   if (w) {
     try {
       w.opener = null;
@@ -3216,7 +3216,7 @@ function showScreen(screenId, pushHistory = true) {
 
   updateFabLaporanBug();
   terapkanMaintenance();
-  // v5.1.1: mode layar penuh di HP (hanya berpengaruh lewat CSS <=600px)
+  // v5.1.2: mode layar penuh di HP (hanya berpengaruh lewat CSS <=600px)
   document.body.classList.toggle(
     "app-penuh",
     screenId === "entry" ||
@@ -5313,7 +5313,7 @@ window.eksekusiSimpanWithLoading = async function () {
 // ==========================================
 // ADMIN: TAB, REKAP, KONTROL
 // ==========================================
-// ===== v5.1.1: menu "Lainnya" admin (tampilan HP) =====
+// ===== v5.1.2: menu "Lainnya" admin (tampilan HP) =====
 window.toggleMenuLainnya = function (tutup) {
   const m = $("menuLainnyaAdmin");
   if (!m) return;
@@ -5727,7 +5727,7 @@ async function muatOnlineRekap(setelahnyaFilter) {
   }
 }
 
-// ---- Pustaka luar dimuat saat dibutuhkan (v5.1.1): tidak memblokir halaman awal siswa ----
+// ---- Pustaka luar dimuat saat dibutuhkan (v5.1.2): tidak memblokir halaman awal siswa ----
 const URL_CHARTJS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
 const URL_CROPPER_JS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js";
 const URL_CROPPER_CSS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css";
@@ -7166,15 +7166,16 @@ window.renderQuestUI = function (tipe) {
   } else if (tipe === "pelanggaran") {
     const WARNA = { Ringan: "#f1c40f", Sedang: "#e67e22", Berat: "#e74c3c" };
     const tingkat = ["Ringan", "Sedang", "Berat"];
-    // tombol lompat: pastikan siswa sadar ada 3 tingkat
+    // 3 tab tingkat: pilih satu, isinya tampil di bawah tab (tab tetap terlihat)
     let html = `<div class="quest-aturan">🛡️ <b>Cara kerja:</b> pelanggaran <b>mengurangi Shield dulu</b>. Kalau Shield habis, sisanya baru <b>mengurangi HP</b>.</div>
-      <div class="q-jump">${tingkat
-        .map((k) => `<button type="button" style="--c:${WARNA[k]}" onclick="document.getElementById('qs-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${k} (${dataPilihan.Pelanggaran[k].length})</button>`)
+      <div class="q-jump" id="qTingkatTab">${tingkat
+        .map((k) => `<button type="button" data-k="${k}" style="--c:${WARNA[k]}" onclick="pilihTingkatPelanggaran('${k}')">${k} (${dataPilihan.Pelanggaran[k].length})</button>`)
         .join("")}</div>`;
     tingkat.forEach((k) => {
       html += seksi("qs-" + k, WARNA[k], `⚠️ Pelanggaran ${k}`, dataPilihan.Pelanggaran[k], "badge-poin-min", "-");
     });
     container.innerHTML = html;
+    window.pilihTingkatPelanggaran("Ringan");
   } else if (tipe === "harian") {
     container.innerHTML = `<div class="quest-aturan" style="border-left-color:#f39c12">⭐ <b>Poin Harian</b> didapat dari kegiatan belajar sehari-hari (daftar di bawah) dan diberikan oleh guru. Jumlahnya tampil sebagai <b>⭐ Pts di bawah foto profilmu</b> dan dipakai untuk peringkat <b>Top Global Rank</b>. Poin harian <b>tidak mengubah HP maupun Shield</b>.</div>` +
       seksi("qs-harian", "#f39c12", "⭐ Cara Mendapat Poin Harian", dataPilihan.TugasHarian, "badge-poin-harian", "+");
@@ -7183,6 +7184,14 @@ window.renderQuestUI = function (tipe) {
     container.innerHTML = `<div class="visimisi-box"><h4>🎯 Visi</h4>${escapeHtml(visiMisi.visi)}</div>
       <div class="visimisi-box"><h4>🚀 Misi</h4><ol>${misi}</ol></div>`;
   }
+};
+
+window.pilihTingkatPelanggaran = function (k) {
+  ["Ringan", "Sedang", "Berat"].forEach((t) => {
+    const sec = $("qs-" + t);
+    if (sec) sec.style.display = t === k ? "" : "none";
+  });
+  document.querySelectorAll("#qTingkatTab button").forEach((b) => b.classList.toggle("aktif", b.dataset.k === k));
 };
 
 window.toggleAccordion = function (header) {
