@@ -3124,12 +3124,6 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
     justify-content: flex-start; align-items: stretch;
   }
   body.app-penuh .app-version-badge { display: none; }
-  /* tombol laporan bug: di dalam header, di kiri tombol Keluar */
-  body.app-penuh .fab-laporan-bug {
-    left: auto; right: 92px; bottom: auto;
-    top: calc(env(safe-area-inset-top, 0px) + 19px);
-    width: 28px; height: 28px; font-size: 14px; opacity: .7;
-  }
 
   #siswaCard.siswa-app-mode {
     position: fixed; inset: 0; z-index: 20;
@@ -3139,7 +3133,6 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   #siswaCard.siswa-app-mode .siswa-app { gap: 0; }
-  #siswaCard.siswa-app-mode .siswa-mini-header .mini-info { margin-right: 34px; }
 
   /* header: rata ke tepi, garis tipis di bawah */
   #siswaCard.siswa-app-mode .siswa-mini-header {
@@ -3183,7 +3176,6 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
     padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
     border-bottom: 1px solid #e2e8f0; background: #fff;
   }
-  #entryCard > .header-app .user-info, #adminCard > .header-app .user-info { margin-right: 34px; }
   #entryCard .admin-tab-content:not(.hidden),
   #adminCard .admin-tab-content:not(.hidden) {
     order: 2; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
@@ -3249,3 +3241,19 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
     padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch;
   }
 }
+
+/* ---- v5.1.1: daftar poin Panduan tanpa dropdown (semua terlihat) ---- */
+.q-jump { display: flex; gap: 6px; margin: 8px 0 10px; }
+.q-jump button {
+  flex: 1; margin: 0; padding: 7px 4px; font-size: 11px; font-weight: 700; border-radius: 10px;
+  background: #fff; box-shadow: none; border: 1.5px solid var(--c); color: var(--c);
+}
+.q-jump button:active { background: var(--c); color: #fff; }
+.q-section { margin: 0 0 12px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+.q-section-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 12px; font-size: 12.5px; font-weight: 800; color: #fff; background: var(--c);
+}
+.q-section-head small { font-size: 10.5px; font-weight: 600; opacity: .9; }
+.q-section-body .q-item { border-bottom: 1px solid #f1f5f9; }
+.q-section-body .q-item:last-child { border-bottom: 0; }

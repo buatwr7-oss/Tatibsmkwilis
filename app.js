@@ -26,10 +26,10 @@ import {
   writeBatch,
   getCountFromServer,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.1.0";
-import { dataPilihan, visiMisi } from "./aturan.js?v=5.1.0";
-import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.1.0";
-import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.1.0";
+import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.1.1";
+import { dataPilihan, visiMisi } from "./aturan.js?v=5.1.1";
+import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.1.1";
+import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.1.1";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC-zHaBz23d-ICl-CFxXzXydJ7Sb7zWRpc",
@@ -2012,7 +2012,7 @@ let globalSeenTs = 0;
 
 function setSiswaAppMode(on) {
   $("siswaCard").classList.toggle("siswa-app-mode", !!on);
-  document.body.classList.toggle("app-penuh", !!on); // v5.1.0: layar penuh di HP
+  document.body.classList.toggle("app-penuh", !!on); // v5.1.1: layar penuh di HP
 }
 
 function scrollToBottom(id) {
@@ -2104,7 +2104,7 @@ window.bukaGame = function (nama) {
   if (!DAFTAR[nama]) return;
   // Catatan: jangan pakai fitur "noopener" di sini — window.open lalu selalu
   // mengembalikan null sehingga terbaca seolah pop-up diblokir.
-  const w = window.open(DAFTAR[nama] + "?v=5.1.0", "_blank");
+  const w = window.open(DAFTAR[nama] + "?v=5.1.1", "_blank");
   if (w) {
     try {
       w.opener = null;
@@ -2197,7 +2197,7 @@ function renderTemanList() {
   container.innerHTML = items
     .map(({ nisn, teman, st }) => {
       const nama = teman ? teman.nama : `NISN: ${nisn}`;
-      const kelas = teman ? teman.kelas : "-";
+      const kelas = teman ? (teman.statusAkun === "lulus" ? "Alumni" : teman.kelas) : "-";
       const sNisn = escapeHtml(nisn);
       const unread = st.unread
         ? ` <span class="row-unread">${st.unread}</span>`
@@ -2780,10 +2780,10 @@ function hashSingkat(str) {
   return (h >>> 0).toString(36) + "." + str.length;
 }
 function ringkasSiswa(s) {
-  return { x: String(s.nisn), n: s.nama || "", k: s.kelas || "", j: s.jk || "", d: s.dailyScore || 0, f: s.fotoUrl || "" };
+  return { x: String(s.nisn), n: s.nama || "", k: s.kelas || "", j: s.jk || "", d: s.dailyScore || 0, f: s.fotoUrl || "", a: s.statusAkun === "lulus" ? 1 : 0 };
 }
 function dariRingkas(r) {
-  return { nisn: r.x, nama: r.n, kelas: r.k, jk: r.j, dailyScore: r.d, fotoUrl: r.f };
+  return { nisn: r.x, nama: r.n, kelas: r.k, jk: r.j, dailyScore: r.d, fotoUrl: r.f, statusAkun: r.a ? "lulus" : "aktif" };
 }
 function isiProfilCache(items) {
   profilCache = new Map();
@@ -3216,7 +3216,7 @@ function showScreen(screenId, pushHistory = true) {
 
   updateFabLaporanBug();
   terapkanMaintenance();
-  // v5.1.0: mode layar penuh di HP (hanya berpengaruh lewat CSS <=600px)
+  // v5.1.1: mode layar penuh di HP (hanya berpengaruh lewat CSS <=600px)
   document.body.classList.toggle(
     "app-penuh",
     screenId === "entry" ||
@@ -3483,7 +3483,8 @@ window.renderGlobalLeaderboard = function () {
   const container = $("globalLeaderboardList");
   if (!container) return;
 
-  const sumber = daftarSiswaRingan();
+  // alumni (sudah lulus) tidak ikut peringkat
+  const sumber = daftarSiswaRingan().filter((s) => s.statusAkun !== "lulus");
   const filtered =
     filter === "SEMUA" ? [...sumber] : sumber.filter((s) => s.kelas === filter);
   filtered.sort((a, b) => (b.dailyScore || 0) - (a.dailyScore || 0));
@@ -5312,7 +5313,7 @@ window.eksekusiSimpanWithLoading = async function () {
 // ==========================================
 // ADMIN: TAB, REKAP, KONTROL
 // ==========================================
-// ===== v5.1.0: menu "Lainnya" admin (tampilan HP) =====
+// ===== v5.1.1: menu "Lainnya" admin (tampilan HP) =====
 window.toggleMenuLainnya = function (tutup) {
   const m = $("menuLainnyaAdmin");
   if (!m) return;
@@ -5726,7 +5727,7 @@ async function muatOnlineRekap(setelahnyaFilter) {
   }
 }
 
-// ---- Pustaka luar dimuat saat dibutuhkan (v5.1.0): tidak memblokir halaman awal siswa ----
+// ---- Pustaka luar dimuat saat dibutuhkan (v5.1.1): tidak memblokir halaman awal siswa ----
 const URL_CHARTJS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
 const URL_CROPPER_JS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js";
 const URL_CROPPER_CSS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css";
@@ -6274,7 +6275,7 @@ window.muatDaftarAlumni = function () {
       />
       <div class="row-main">
         <div class="row-name">${escapeHtml(s.nama)}</div>
-        <div class="row-sub">Kelas: ${escapeHtml(s.kelas)} • NISN ${escapeHtml(s.nisn)}</div>
+        <div class="row-sub">Alumni (angkatan kelas ${escapeHtml(s.kelas)}) • NISN ${escapeHtml(s.nisn)}</div>
       </div>
     </label>`,
     )
@@ -7152,38 +7153,31 @@ window.renderQuestUI = function (tipe) {
     btn.style.borderColor = warna;
   });
 
-  if (tipe === "prestasi") {
-    let html = `<div class="quest-aturan">🛡️ <b>Cara kerja:</b> prestasi <b>mengisi HP dulu</b> sampai penuh (200), setelah itu baru menjadi <b>Shield</b> (maks. ${SHIELD_MAKS}).</div>
-    <div class="accordion">
-              <div class="accordion-header" onclick="toggleAccordion(this)"><span>⭐ Daftar Penghargaan (Reward)</span><span>▼</span></div>
-              <div class="accordion-body active">`;
-    dataPilihan.Prestasi.forEach((item) => {
-      html += `<div class="q-item"><span>${escapeHtml(item.t)}</span> <span class="badge-poin-plus">+${item.p}</span></div>`;
+  const seksi = (id, warna, judul, items, badgeCls, tanda) => {
+    let h = `<div class="q-section" id="${id}" style="--c:${warna}"><div class="q-section-head"><span>${judul}</span><small>${items.length} butir</small></div><div class="q-section-body">`;
+    items.forEach((item) => {
+      h += `<div class="q-item"><span>${escapeHtml(item.t)}</span> <span class="${badgeCls}">${tanda}${item.p}</span></div>`;
     });
-    html += `</div></div>`;
-    container.innerHTML = html;
+    return h + `</div></div>`;
+  };
+  if (tipe === "prestasi") {
+    container.innerHTML = `<div class="quest-aturan">🛡️ <b>Cara kerja:</b> prestasi <b>mengisi HP dulu</b> sampai penuh (200), setelah itu baru menjadi <b>Shield</b> (maks. ${SHIELD_MAKS}).</div>` +
+      seksi("qs-prestasi", "#27ae60", "⭐ Daftar Penghargaan (Reward)", dataPilihan.Prestasi, "badge-poin-plus", "+");
   } else if (tipe === "pelanggaran") {
-    let html = `<div class="quest-aturan">🛡️ <b>Cara kerja:</b> pelanggaran <b>mengurangi Shield dulu</b>. Kalau Shield habis, sisanya baru <b>mengurangi HP</b>.</div>`;
-    ["Ringan", "Sedang", "Berat"].forEach((k, idx) => {
-      html += `<div class="accordion">
-               <div class="accordion-header" onclick="toggleAccordion(this)"><span>⚠️ Pelanggaran ${k}</span><span>▼</span></div>
-               <div class="accordion-body ${idx === 0 ? "active" : ""}">`;
-      dataPilihan.Pelanggaran[k].forEach((item) => {
-        html += `<div class="q-item"><span>${escapeHtml(item.t)}</span> <span class="badge-poin-min">-${item.p}</span></div>`;
-      });
-      html += `</div></div>`;
+    const WARNA = { Ringan: "#f1c40f", Sedang: "#e67e22", Berat: "#e74c3c" };
+    const tingkat = ["Ringan", "Sedang", "Berat"];
+    // tombol lompat: pastikan siswa sadar ada 3 tingkat
+    let html = `<div class="quest-aturan">🛡️ <b>Cara kerja:</b> pelanggaran <b>mengurangi Shield dulu</b>. Kalau Shield habis, sisanya baru <b>mengurangi HP</b>.</div>
+      <div class="q-jump">${tingkat
+        .map((k) => `<button type="button" style="--c:${WARNA[k]}" onclick="document.getElementById('qs-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${k} (${dataPilihan.Pelanggaran[k].length})</button>`)
+        .join("")}</div>`;
+    tingkat.forEach((k) => {
+      html += seksi("qs-" + k, WARNA[k], `⚠️ Pelanggaran ${k}`, dataPilihan.Pelanggaran[k], "badge-poin-min", "-");
     });
     container.innerHTML = html;
   } else if (tipe === "harian") {
-    let html = `<div class="quest-aturan" style="border-left-color:#f39c12">⭐ <b>Poin Harian</b> didapat dari kegiatan belajar sehari-hari (daftar di bawah) dan diberikan oleh guru. Jumlahnya tampil sebagai <b>⭐ Pts di bawah foto profilmu</b> dan dipakai untuk peringkat <b>Top Global Rank</b>. Poin harian <b>tidak mengubah HP maupun Shield</b>.</div>
-    <div class="accordion">
-              <div class="accordion-header" onclick="toggleAccordion(this)"><span>⭐ Cara Mendapat Poin Harian</span><span>▼</span></div>
-              <div class="accordion-body active">`;
-    dataPilihan.TugasHarian.forEach((item) => {
-      html += `<div class="q-item"><span>${escapeHtml(item.t)}</span> <span class="badge-poin-harian">+${item.p}</span></div>`;
-    });
-    html += `</div></div>`;
-    container.innerHTML = html;
+    container.innerHTML = `<div class="quest-aturan" style="border-left-color:#f39c12">⭐ <b>Poin Harian</b> didapat dari kegiatan belajar sehari-hari (daftar di bawah) dan diberikan oleh guru. Jumlahnya tampil sebagai <b>⭐ Pts di bawah foto profilmu</b> dan dipakai untuk peringkat <b>Top Global Rank</b>. Poin harian <b>tidak mengubah HP maupun Shield</b>.</div>` +
+      seksi("qs-harian", "#f39c12", "⭐ Cara Mendapat Poin Harian", dataPilihan.TugasHarian, "badge-poin-harian", "+");
   } else {
     const misi = visiMisi.misi.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
     container.innerHTML = `<div class="visimisi-box"><h4>🎯 Visi</h4>${escapeHtml(visiMisi.visi)}</div>
