@@ -3112,3 +3112,140 @@ html.mode-ringan #menuWrapper .card { background: rgba(28,22,48,.62); }
 #mainMenuCard .btn-menu-siswa { text-shadow: none; }
 .credit-cuaca { color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 .cuaca-hari-ini { text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+
+/* ==========================================================
+   v5.1.0 — LAYAR PENUH DI HP (lebar <= 600px): Portal Siswa
+   Tanpa bingkai putih/kuning, isi mentok ke tepi layar, tab di bawah
+   seperti Instagram. Desktop & tablet (> 600px) TIDAK berubah.
+   ========================================================== */
+@media (max-width: 600px) {
+  body.app-penuh {
+    padding: 0; background: #0b1224; animation: none;
+    justify-content: flex-start; align-items: stretch;
+  }
+  body.app-penuh .app-version-badge { display: none; }
+  /* tombol laporan bug: di dalam header, di kiri tombol Keluar */
+  body.app-penuh .fab-laporan-bug {
+    left: auto; right: 92px; bottom: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 19px);
+    width: 28px; height: 28px; font-size: 14px; opacity: .7;
+  }
+
+  #siswaCard.siswa-app-mode {
+    position: fixed; inset: 0; z-index: 20;
+    width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+    padding: 0; margin: 0; border: 0; border-radius: 0;
+    background: #0b1224; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  #siswaCard.siswa-app-mode .siswa-app { gap: 0; }
+  #siswaCard.siswa-app-mode .siswa-mini-header .mini-info { margin-right: 34px; }
+
+  /* header: rata ke tepi, garis tipis di bawah */
+  #siswaCard.siswa-app-mode .siswa-mini-header {
+    border: 0; border-bottom: 1px solid #263454; border-radius: 0;
+    background: #0e1424; box-shadow: none;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  }
+
+  /* tab pindah ke bawah (order di dalam .siswa-app yang flex kolom) */
+  #siswaCard.siswa-app-mode .siswa-panels { order: 2; padding: 12px; }
+  #siswaCard.siswa-app-mode .siswa-tabbar {
+    order: 3; gap: 0; border: 0; border-top: 1px solid #263454; border-radius: 0;
+    background: #0e1424;
+    padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  #siswaCard.siswa-app-mode .siswa-tab-btn { border-radius: 0; padding: 4px 2px 2px; background: none; }
+  #siswaCard.siswa-app-mode .siswa-tab-btn.active { background: none; box-shadow: none; color: #f6c90e; }
+  #siswaCard.siswa-app-mode .siswa-tab-btn .tab-ico { font-size: 22px; }
+  #siswaCard.siswa-app-mode .siswa-tab-btn .tab-lbl { font-size: 10px; font-weight: 700; }
+  #siswaCard.siswa-app-mode .siswa-tab-btn:active { transform: none; background: rgba(241,196,15,.08); }
+  /* kartu isi: garis tipis (bukan bingkai emas tebal) agar lebih lega */
+  #siswaCard.siswa-app-mode .rpg-card-container,
+  #siswaCard.siswa-app-mode .pin-card { border: 1px solid #2f3f63; border-radius: 14px; }
+  #siswaCard.siswa-app-mode .tab-badge { top: 0; right: calc(50% - 22px); box-shadow: 0 0 0 2px #0e1424; }
+}
+
+/* ---- v5.1.0: Guru & Admin layar penuh (HP). Latar tetap terang agar form/tabel terbaca ---- */
+.nav-lainnya, .menu-lainnya { display: none; }
+@media (max-width: 600px) {
+  body.app-penuh #entryCard:not(.hidden),
+  body.app-penuh #adminCard:not(.hidden) {
+    position: fixed; inset: 0; z-index: 20;
+    width: 100%; max-width: none !important; height: 100vh; height: 100dvh;
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: #fff; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  #entryCard > .header-app, #adminCard > .header-app {
+    order: 0; flex-shrink: 0; align-items: center; margin: 0;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    border-bottom: 1px solid #e2e8f0; background: #fff;
+  }
+  #entryCard > .header-app .user-info, #adminCard > .header-app .user-info { margin-right: 34px; }
+  #entryCard .admin-tab-content:not(.hidden),
+  #adminCard .admin-tab-content:not(.hidden) {
+    order: 2; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 12px; -webkit-overflow-scrolling: touch;
+  }
+  /* tab di bawah */
+  #entryCard > .admin-nav, #adminCard > .admin-nav {
+    order: 3; flex-shrink: 0; display: flex; flex-wrap: nowrap; gap: 0;
+    margin: 0 !important; overflow: visible; position: relative;
+    background: #fff; border-top: 1px solid #e2e8f0;
+    padding: 0 2px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  #entryCard > .admin-nav button, #adminCard > .admin-nav button {
+    flex: 1 1 0; min-width: 0; margin: 0; background: none !important; border: 0 !important;
+    border-top: 3px solid transparent !important; border-radius: 0 !important;
+    box-shadow: none !important; color: #64748b !important;
+    font-size: 10px !important; font-weight: 700; line-height: 1.15;
+    padding: 6px 1px 2px !important; white-space: normal;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px;
+  }
+  #entryCard > .admin-nav button:not(.btn-outline), #adminCard > .admin-nav button:not(.btn-outline) {
+    color: #1e3c72 !important; border-top-color: #1e3c72 !important;
+  }
+  #adminCard .n-ico { display: block; font-size: 20px; line-height: 1.1; }
+  #adminCard .n-lbl { display: block; }
+  #adminCard > .admin-nav .admin-nav-badge { top: 2px; right: calc(50% - 22px); }
+  /* admin: tab Chat/Laporan/Pratinjau pindah ke menu "Lainnya" */
+  #adminCard #navBtnChatAdmin, #adminCard #navBtnLaporan, #adminCard #navBtnPratinjau { display: none !important; }
+  #adminCard .nav-lainnya { display: flex !important; }
+  .menu-lainnya:not(.hidden) {
+    display: flex; flex-direction: column; position: absolute; z-index: 30;
+    right: 8px; bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 6px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .28); min-width: 220px;
+  }
+  .menu-lainnya button {
+    margin: 0; text-align: left; background: none; color: #1e3c72; border: 0;
+    box-shadow: none; padding: 12px 14px; font-size: 13px; font-weight: 700; border-radius: 10px;
+  }
+  .menu-lainnya button:active { background: #eef2f9; }
+}
+
+/* ---- v5.1.0: Panduan & Top Global Rank layar penuh (HP) ---- */
+@media (max-width: 600px) {
+  body.app-penuh #questBoardCard:not(.hidden),
+  body.app-penuh #leaderboardCard:not(.hidden) {
+    position: fixed; inset: 0; z-index: 20;
+    width: 100%; max-width: none !important; height: 100vh; height: 100dvh; max-height: none !important;
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  #questBoardCard > .header-app, #leaderboardCard > .header-app {
+    flex-shrink: 0; align-items: center; margin: 0 !important;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    border-bottom: 1px solid #e2e8f0; background: #fff;
+  }
+  #questBoardCard > .quest-tabs { flex-shrink: 0; padding: 8px 10px; margin: 0; }
+  #leaderboardCard > .leaderboard-filter-row { flex-shrink: 0; padding: 8px 12px; margin: 0; }
+  #questContainerUI .accordion-body { max-height: none; overflow: visible; }
+  #questContainerUI, #globalLeaderboardList {
+    flex: 1 1 auto; min-height: 0; max-height: none !important; overflow-y: auto;
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch;
+  }
+}

@@ -9,8 +9,8 @@
     <title>Tatib SMK Wiraguna 🛡️</title>
 
     <!-- CSS UTAMA -->
-    <link rel="stylesheet" href="style.css?v=5.0.4" />
-    <link rel="stylesheet" href="ambient.css?v=5.0.4" />
+    <link rel="stylesheet" href="style.css?v=5.1.0" />
+    <link rel="stylesheet" href="ambient.css?v=5.1.0" />
 
     <!-- favicon -->
     <link rel="icon" type="image/x-icon" href="logo.ico" />
@@ -53,7 +53,7 @@
     <div class="ambient-atmosphere-glow glow-sore"></div>
     <div class="ambient-atmosphere-glow glow-malam"></div>
 
-    <!-- Cuaca (v5.0.4): peredam cahaya & hujan; dibuat tampil hanya saat data-cuaca = hujan/lebat -->
+    <!-- Cuaca (v5.1.0): peredam cahaya & hujan; dibuat tampil hanya saat data-cuaca = hujan/lebat -->
     <div class="ambient-weather-dim"></div>
     <div class="ambient-rain-layer" id="ambient-rain-container"></div>
 
@@ -833,7 +833,7 @@
           onclick="switchTeacherTab('profil')"
           style="background: #1e3c72; font-size: 11px; padding: 8px; flex: 1"
         >
-          👤 Profil
+          👤<br />Profil
         </button>
         <button
           id="navBtnInputPoin"
@@ -1485,35 +1485,35 @@
           onclick="switchAdminTab('rekap')"
           style="background: #1e3c72"
         >
-          📊 Rekap
+          <span class="n-ico">📊</span> <span class="n-lbl">Rekap</span>
         </button>
         <button
           id="navBtnKontrol"
           onclick="switchAdminTab('kontrol')"
           class="btn-outline"
         >
-          👑 Kontrol
+          <span class="n-ico">👑</span> <span class="n-lbl">Kontrol</span>
         </button>
         <button
           id="navBtnAkademik"
           onclick="switchAdminTab('akademik')"
           class="btn-outline"
         >
-          🎓 Akademik
+          <span class="n-ico">🎓</span> <span class="n-lbl">Akademik</span>
         </button>
         <button
           id="navBtnCetak"
           onclick="switchAdminTab('cetak')"
           class="btn-outline"
         >
-          🖨️ Cetak
+          <span class="n-ico">🖨️</span> <span class="n-lbl">Cetak</span>
         </button>
         <button
           id="navBtnChatAdmin"
           onclick="switchAdminTab('chat')"
           class="btn-outline"
         >
-          🛡️ Chat
+          <span class="n-ico">🛡️</span> <span class="n-lbl">Chat</span>
         </button>
         <button
           id="navBtnLaporan"
@@ -1521,7 +1521,7 @@
           class="btn-outline"
           style="position: relative"
         >
-          🐞 Laporan
+          <span class="n-ico">🐞</span> <span class="n-lbl">Laporan</span>
           <span id="navBtnLaporanBadge" class="admin-nav-badge hidden">0</span>
         </button>
         <button
@@ -1529,8 +1529,25 @@
           onclick="switchAdminTab('pratinjau')"
           class="btn-outline"
         >
-          🎨 Pratinjau
+          <span class="n-ico">🎨</span> <span class="n-lbl">Pratinjau</span>
         </button>
+        <button
+          id="navBtnLainnya"
+          type="button"
+          onclick="toggleMenuLainnya()"
+          class="btn-outline nav-lainnya"
+          style="position: relative"
+        >
+          <span class="n-ico">☰</span> <span class="n-lbl">Lainnya</span>
+          <span id="navBtnLainnyaBadge" class="admin-nav-badge hidden">0</span>
+        </button>
+      </div>
+
+      <!-- Menu "Lainnya" (HP saja) -->
+      <div id="menuLainnyaAdmin" class="menu-lainnya hidden">
+        <button type="button" onclick="pilihMenuLainnya('chat')">🛡️ Monitoring Chat</button>
+        <button type="button" onclick="pilihMenuLainnya('laporan')">🐞 Laporan Bug &amp; Masukan <span id="menuLaporanBadge" class="admin-nav-badge hidden" style="position:static;display:inline-block;margin-left:6px">0</span></button>
+        <button type="button" onclick="pilihMenuLainnya('pratinjau')">🎨 Pratinjau</button>
       </div>
 
       <!-- TAB 1: REKAPITULASI -->
@@ -3013,20 +3030,20 @@
       🛠️ MODE MAINTENANCE AKTIF — siswa & guru tidak bisa masuk
     </div>
 
-    <div class="app-version-badge">Tatib v5.0.4 • Beta</div>
+    <div class="app-version-badge">Tatib v5.1.0 • Beta</div>
 
     <!-- JAVASCRIPT UTAMA & FIREBASE MODULE -->
     <script>
       // Daftarkan service worker (syarat PWA agar bisa di-install)
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("sw.js?v=5.0.4").catch(function (e) {
+          navigator.serviceWorker.register("sw.js?v=5.1.0").catch(function (e) {
             console.warn("Service worker gagal didaftarkan:", e);
           });
         });
       }
     </script>
-    <script src="ambient.js?v=5.0.4"></script>
-    <script src="app.js?v=5.0.4" type="module"></script>
+    <script src="ambient.js?v=5.1.0"></script>
+    <script src="app.js?v=5.1.0" type="module"></script>
   </body>
 </html>

@@ -26,10 +26,10 @@ import {
   writeBatch,
   getCountFromServer,
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.0.4";
-import { dataPilihan, visiMisi } from "./aturan.js?v=5.0.4";
-import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.0.4";
-import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.0.4";
+import { AFIRMASI_SISWA, AFIRMASI_GURU } from "./afirmasi.js?v=5.1.0";
+import { dataPilihan, visiMisi } from "./aturan.js?v=5.1.0";
+import { FITUR, AMBIENT_DIAM_MS } from "./fitur.js?v=5.1.0";
+import { PESAN_ALUMNI } from "./pesan-alumni.js?v=5.1.0";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC-zHaBz23d-ICl-CFxXzXydJ7Sb7zWRpc",
@@ -2012,6 +2012,7 @@ let globalSeenTs = 0;
 
 function setSiswaAppMode(on) {
   $("siswaCard").classList.toggle("siswa-app-mode", !!on);
+  document.body.classList.toggle("app-penuh", !!on); // v5.1.0: layar penuh di HP
 }
 
 function scrollToBottom(id) {
@@ -2103,7 +2104,7 @@ window.bukaGame = function (nama) {
   if (!DAFTAR[nama]) return;
   // Catatan: jangan pakai fitur "noopener" di sini — window.open lalu selalu
   // mengembalikan null sehingga terbaca seolah pop-up diblokir.
-  const w = window.open(DAFTAR[nama] + "?v=5.0.4", "_blank");
+  const w = window.open(DAFTAR[nama] + "?v=5.1.0", "_blank");
   if (w) {
     try {
       w.opener = null;
@@ -3215,6 +3216,15 @@ function showScreen(screenId, pushHistory = true) {
 
   updateFabLaporanBug();
   terapkanMaintenance();
+  // v5.1.0: mode layar penuh di HP (hanya berpengaruh lewat CSS <=600px)
+  document.body.classList.toggle(
+    "app-penuh",
+    screenId === "entry" ||
+      screenId === "admin" ||
+      screenId === "quest" ||
+      screenId === "leaderboard" ||
+      (screenId === "siswa" && $("siswaCard").classList.contains("siswa-app-mode")),
+  );
 
   if (pushHistory) {
     window.history.pushState({ screen: screenId }, "", `#${screenId}`);
@@ -3667,6 +3677,13 @@ window.kirimLaporanBugUI = async function () {
 
 // --- Panel Admin: melihat & mengelola laporan ---
 function updateLaporanBugBadge(count) {
+  // salinan penanda di tombol "Lainnya" & menunya (tampilan HP)
+  ["navBtnLainnyaBadge", "menuLaporanBadge"].forEach((id) => {
+    const b2 = $(id);
+    if (!b2) return;
+    if (count > 0) { b2.innerText = count > 99 ? "99+" : String(count); b2.classList.remove("hidden"); }
+    else b2.classList.add("hidden");
+  });
   const badge = $("navBtnLaporanBadge");
   if (!badge) return;
   if (count > 0) {
@@ -5295,7 +5312,25 @@ window.eksekusiSimpanWithLoading = async function () {
 // ==========================================
 // ADMIN: TAB, REKAP, KONTROL
 // ==========================================
+// ===== v5.1.0: menu "Lainnya" admin (tampilan HP) =====
+window.toggleMenuLainnya = function (tutup) {
+  const m = $("menuLainnyaAdmin");
+  if (!m) return;
+  if (tutup === true) m.classList.add("hidden");
+  else m.classList.toggle("hidden");
+};
+window.pilihMenuLainnya = function (tab) {
+  window.toggleMenuLainnya(true);
+  window.switchAdminTab(tab);
+};
+
 window.switchAdminTab = function (tabName) {
+  window.toggleMenuLainnya(true);
+  const btnLain = $("navBtnLainnya");
+  if (btnLain) {
+    const lain = ["chat", "laporan", "pratinjau"].indexOf(tabName) !== -1;
+    btnLain.className = lain ? "nav-lainnya" : "btn-outline nav-lainnya";
+  }
   ["Rekap", "Kontrol", "Akademik", "Cetak", "Chat", "Laporan", "Pratinjau"].forEach((n) => {
     const el = $("adminTab" + n);
     const btn = $("navBtn" + (n === "Chat" ? "ChatAdmin" : n));
@@ -5691,7 +5726,7 @@ async function muatOnlineRekap(setelahnyaFilter) {
   }
 }
 
-// ---- Pustaka luar dimuat saat dibutuhkan (v5.0.4): tidak memblokir halaman awal siswa ----
+// ---- Pustaka luar dimuat saat dibutuhkan (v5.1.0): tidak memblokir halaman awal siswa ----
 const URL_CHARTJS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
 const URL_CROPPER_JS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js";
 const URL_CROPPER_CSS = "https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css";
